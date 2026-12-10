@@ -770,7 +770,7 @@ btn.addEventListener('click',()=>{say(WISHES[Math.random()*WISHES.length|0]);if(
 let buf='';
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.key.length!==1)return;
  buf=(buf+e.key.toLowerCase()).slice(-5);
- if(buf==='kiana'){buf='';say('forever, kiana ♡');if(!reduce)for(let i=0;i<8;i++)setTimeout(()=>burst(rnd(W*.1,W*.9),rnd(H*.1,H*.5),14,false),i*140)}});
+ if(buf===''){buf='';say('');if(!reduce)for(let i=0;i<8;i++)setTimeout(()=>burst(rnd(W*.1,W*.9),rnd(H*.1,H*.5),14,false),i*140)}});
 })();
 
 (()=>{
