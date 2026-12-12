@@ -931,14 +931,14 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-acti
 .touch .pc{display:flex}
 #pr{grid-area:r;justify-self:end}
 #pl{justify-self:start;gap:0;width:calc(var(--bs)*2 + 12px);height:var(--bs);border-radius:999px;background:rgba(255,200,221,.14);border:2px solid rgba(255,200,221,.55)}
-#pl .h{flex:1;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;border-radius:999px;pointer-events:none}
+#pl .h{flex:1;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;border-radius:999px;pointer-events:none}
 #pl .h.dn{background:rgba(255,200,221,.6)}
-.b{width:var(--bs);height:var(--bs);border-radius:50%;background:rgba(255,200,221,.2);border:2px solid rgba(255,200,221,.65);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
-.b.big{width:calc(var(--bs)*1.2);height:calc(var(--bs)*1.2)}
-#win.touch{--bs:64px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.b{width:var(--bs);height:var(--bs);border-radius:50%;background:rgba(255,200,221,.2);border:2px solid rgba(255,200,221,.65);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.b.big{width:calc(var(--bs)*1.25);height:calc(var(--bs)*1.25)}
+#win.touch{--bs:92px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .touch #body{grid-template-areas:"s s" "l r";grid-template-columns:1fr 1fr;gap:10px 8px;padding:8px 12px 12px}
 .touch #bar button{width:34px;height:34px;font-size:13px}
-@media (orientation:landscape){.touch #body{grid-template-areas:"l s r";grid-template-columns:auto auto auto;gap:10px;padding:6px 10px}#win.touch{--bs:56px}#pl{justify-self:end}#pr{justify-self:start}#pl,#pr{align-self:end}}
+@media (orientation:landscape){.touch #body{grid-template-areas:"l s r";grid-template-columns:auto auto auto;gap:10px;padding:6px 10px}#win.touch{--bs:80px}#pl{justify-self:end}#pr{justify-self:start}#pl,#pr{align-self:end}}
 #win.fs,#win:fullscreen{left:0;top:0;right:0;bottom:0;width:100%;height:100%;transform:none!important;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;background:#0d080b}
 #win.fs{position:fixed;height:100dvh}
 #win.fs #body,#win:fullscreen #body{flex:1;align-content:center;justify-content:center}
@@ -957,12 +957,12 @@ const $ = s => sh.querySelector(s), win = $('#win'), stage = $('#stage'), cv = $
 
 // ---------- state ----------
 let open = false, mode = 'title', muted = false, raf = 0, lastT = 0, acc = 0, T = 0;
-let lv = 1, lives = 3, hearts = 0, time = 0, kills = 0, banner = 0, dt = 0, shake = 0, cam = 0;
+let msgT = 0, lv = 1, lives = 3, hearts = 0, time = 0, kills = 0, banner = 0, dt = 0, shake = 0, cam = 0;
 let sv = 1; try { localStorage.removeItem('doki-quest-lv'); } catch (e) {}
 const save = () => {};
-const LIVES = 3; let lockE = 0, lockG = 0, msgT = 0; let g, cols, ens, hts, cps, flag, dec = [], bul = [], crm = new Map(), parts = [], totalH = 0, got = 0, spawn = { x: 48, y: 200 }, cpi = -1;
+const LIVES = 3; let g, cols, ens, hts, cps, flag, dec = [], bul = [], crm = new Map(), parts = [], totalH = 0, got = 0, spawn = { x: 48, y: 200 }, cpi = -1;
 const K = { l: 0, r: 0, j: 0, a: 0 }; let jb = 0, ab = 0;
-const p = { x: 0, y: 0, w: 11, h: 14, vx: 0, vy: 0, on: 0, face: 1, inv: 0, coy: 0, atk: 0, cd: 0, hp: 3, t: 0 };
+const p = { x: 0, y: 0, w: 11, h: 14, vx: 0, vy: 0, on: 0, face: 1, inv: 0, coy: 0, atk: 0, cd: 0, hp: 3, t: 0, dj: 1 };
 const clouds = Array.from({ length: 8 }, () => [Math.random() * 600, 18 + Math.random() * 90, 34 + Math.random() * 46, .04 + Math.random() * .1]);
 const motes = Array.from({ length: 28 }, () => [Math.random() * 500, Math.random() * 200, Math.random() * 6, .3 + Math.random() * .7]);
 const stars = Array.from({ length: 50 }, () => [Math.random() * 480, Math.random() * 170, Math.random() * 1.5 + .5, Math.random() * 6]);
@@ -989,7 +989,7 @@ function build(L) {
   const shooter = (c, h) => ens.push({ k: 's', x: c * TS, y: h * TS - 12, w: 12, h: 12, vx: 0, vy: 0, d: -1, alive: 1, on: 1, tm: 50 + (rnd() * 60 | 0) });
   const flyer = (c, r) => ens.push({ k: 'f', x: c * TS, y: r * TS, x0: c * TS, y0: r * TS, w: 12, h: 9, vx: 0, vy: 0, d: -1, alive: 1, ph: rnd() * 6 });
   let x = 12, gh = 14, lastCp = 0; ground(0, 12, 14);
-  while (x < cols - 18) {
+  while (x < cols - 45) {
     const k = rnd(), n = 4 + (rnd() * 6 | 0), foe = (c, h) => { const q = rnd(); q < .4 ? walker(c, h) : q < .75 || L < 2 ? hopper(c, h) : shooter(c, h); };
     if (k < .14) {
       ground(x, x + n, gh); if (n > 4 && rnd() < .8 + d * .2) foe(x + (n >> 1), gh);
@@ -998,25 +998,25 @@ function build(L) {
       if (x - lastCp > 70 && n >= 5) { cps.push({ x: (x + 1) * TS, y: gh * TS }); lastCp = x; }
       x += n;
     } else if (k < .3) {
-      const w = 2 + (rnd() * (1 + d * 1.9) | 0), lz = d > .5 ? 2 : 3;
+      const w = 2 + (rnd() * (1 + d * 2.4) | 0), lz = d > .5 ? 2 : 3;
       row(x, x + w, gh - 4); if (w >= 3 && rnd() < .6) plat(x + 1, x + w - 1, gh - 3);
-      if (w === 3 && rnd() < .3 + d * .25) flyer(x + (w >> 1), gh - 5);
+      if (w >= 3 && rnd() < .45 + d * .4) flyer(x + (w >> 1), gh - 6);
       x += w; ground(x, x + lz, gh); x += lz;
     } else if (k < .42) {
       gh = Math.max(9, Math.min(14, gh + (rnd() < .5 ? -1 : 1) * (1 + (rnd() * 2 | 0))));
       ground(x, x + n, gh); if (rnd() < .5) row(x + 1, x + n - 1, gh - 2);
       if (n > 4 && rnd() < .8 + d * .2) foe(x + n - 2, gh); x += n;
     } else if (k < .58) {
-      ground(x, x + n + 5, gh); const s = x + 3 + (rnd() * Math.max(1, n - 3) | 0), m = 2 + (d > .5 && rnd() < .6 ? 1 : 0);
+      ground(x, x + n + 3, gh); const s = x + 2 + (rnd() * Math.max(1, n - 3) | 0), m = 2 + (d > .4 ? 1 : 0) + (rnd() < d * .6 ? 1 : 0);
       for (let i = 0; i < m; i++) g[gh - 1][s + i] = 3;
-      row(s, s + m, gh - 4); if (rnd() < .75 + d * .25) foe(x + n + 4, gh); x += n + 5;
+      row(s - 1, s + m + 1, gh - 3); if (n > 4 && rnd() < .75 + d * .25) foe(x + n + 1, gh); x += n + 3;
     } else if (k < .68) {
       const w = 5 + (rnd() * 3 | 0); for (let c = x; c < x + w; c++) g[gh][c] = 4;
       row(x + 1, x + w - 1, gh - 2); if (rnd() < .7 + d * .3) flyer(x + (w >> 1), gh - 4);
       x += w; ground(x, x + 3, gh); x += 3;
     } else if (k < .78) {
       const m = 3 + (rnd() * 2 | 0) + (d > .5 ? 1 : 0); let r0 = gh - 1; x += 2;
-      for (let i = 0; i < m; i++) { const r = Math.max(gh - 4, Math.min(gh - 1, r0 + (rnd() * 3 | 0) - 1)); plat(x, x + 2, r); row(x, x + 2, r - 2); if (i === 1 && rnd() < .35 + d * .25) flyer(x + 1, r - 4); r0 = r; x += 4; }
+      for (let i = 0; i < m; i++) { const r = Math.max(gh - 4, Math.min(gh - 1, r0 + (rnd() * 3 | 0) - 1)); plat(x, x + 2, r); row(x, x + 2, r - 2); if ((i === 1 || i === 3) && rnd() < .6 + d * .3) flyer(x + 1, r - 4); r0 = r; x += 4; }
       ground(x, x + 3, gh); x += 3;
     } else {
       ground(x, x + n + 2, gh); plat(x + 2, x + 5, gh - 3); row(x + 2, x + 5, gh - 4);
@@ -1050,13 +1050,11 @@ function crumble() {
     else if (!ov(p, { x: o.c * TS, y: o.r * TS, w: TS, h: TS })) { g[o.r][o.c] = 4; crm.delete(k); } else o.t = 10; });
 }
 
-function tally() { lockE = ens.filter(e => e.alive).length; lockG = hts.filter(h => !h.got).length; }
-
 // ---------- game flow ----------
 function loadLevel(L) {
-  build(L); tally(); msgT = 0; spawn = { x: 3 * TS, y: 14 * TS - p.h }; place(spawn.x, spawn.y); p.hp = 3; banner = 140; parts = []; cam = 0; p.inv = 0;
+  build(L); msgT = 0; spawn = { x: 3 * TS, y: 14 * TS - p.h }; place(spawn.x, spawn.y); p.hp = 3; banner = 140; parts = []; cam = 0; p.inv = 0;
 }
-function place(x, y) { p.x = x; p.y = y; p.vx = p.vy = 0; p.face = 1; p.atk = 0; cam = Math.max(0, Math.min(cols * TS - VW, x - VW / 2)); }
+function place(x, y) { p.x = x; p.y = y; p.vx = p.vy = 0; p.face = 1; p.atk = 0; p.dj = 1; cam = Math.max(0, Math.min(cols * TS - VW, x - VW / 2)); }
 function startGame(L) { lives = LIVES; hearts = 0; time = 0; kills = 0; lv = L; loadLevel(L); mode = 'play'; beep(660, .12); }
 function respawn() { const c = cpi >= 0 ? cps[cpi] : null; place(c ? c.x : spawn.x, c ? c.y - p.h : spawn.y); p.hp = 3; p.inv = 70; mode = 'play'; }
 function die() { if (mode !== 'play') return; mode = 'dead'; dt = 70; lives--; burst(p.x + 5, p.y + 7, '#ff7eb6', 16); beep(110, .5, 'sawtooth'); }
@@ -1070,7 +1068,7 @@ function press(y) {
 }
 
 function step() {
-  T++; tally(); if (msgT > 0) msgT--;
+  T++; if (msgT > 0) msgT--;
   parts.forEach(q => { q.x += q.vx; q.y += q.vy; if (!q.txt) q.vy += .08; q.l--; }); parts = parts.filter(q => q.l > 0);
   shake = Math.max(0, shake - .4); if (banner > 0) banner--;
   if (mode === 'dead') { if (--dt <= 0) lives <= 0 ? (mode = 'over', sv = 1) : respawn(); return; }
@@ -1080,8 +1078,9 @@ function step() {
   const acc_ = p.on ? .46 : .34;
   if (K.l && !K.r) { p.vx -= acc_; p.face = -1; } else if (K.r && !K.l) { p.vx += acc_; p.face = 1; } else { p.vx *= p.on ? .78 : .95; if (Math.abs(p.vx) < .05) p.vx = 0; }
   p.vx = Math.max(-2.1, Math.min(2.1, p.vx));
-  p.coy = p.on ? 6 : p.coy - 1; jb--;
+  p.coy = p.on ? 6 : p.coy - 1; jb--; if (p.on) p.dj = 1;
   if (jb > 0 && p.coy > 0) { p.vy = -6.0; p.coy = 0; jb = 0; beep(420, .09, 'triangle', .05); }
+  else if (jb > 0 && p.dj > 0) { p.vy = -5.6; p.dj = 0; jb = 0; burst(p.x + 5, p.y + 14, '#ffffff', 6); beep(620, .09, 'triangle', .05); }
   if (!K.j && p.vy < -2.4) p.vy = -2.4;
   p.vy = Math.min(6.5, p.vy + .30);
   mx(p); my(p); crumble();
@@ -1091,8 +1090,8 @@ function step() {
   const hb = { x: p.face > 0 ? p.x + p.w : p.x - 19, y: p.y - 3, w: 19, h: 19 };
   // hazards
   if (p.y > R * TS + 30) { die(); return; }
-  const c0 = Math.floor((p.x + 2) / TS), c1 = Math.floor((p.x + p.w - 2) / TS), r0 = Math.floor(p.y / TS), r1 = Math.floor((p.y + p.h) / TS);
-  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (r >= 0 && r < R && c >= 0 && c < cols && g[r][c] === 3 && p.y + p.h > r * TS + 9) hurt();
+  const c0 = Math.floor(p.x / TS), c1 = Math.floor((p.x + p.w) / TS), r0 = Math.floor(p.y / TS), r1 = Math.floor((p.y + p.h) / TS);
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (r >= 0 && r < R && c >= 0 && c < cols && g[r][c] === 3 && p.y + p.h > r * TS + 7) hurt();
   // hearts
   for (const h of hts) if (!h.got && Math.abs(h.x - p.x) < 12 && Math.abs(h.y - p.y) < 14) {
     h.got = 1; got++; hearts++; beep(700 + (hearts % 8) * 40, .06, 'sine', .06);
@@ -1122,13 +1121,14 @@ function step() {
     }
     if (p.atk > 0 && ov(hb, e)) { e.alive = 0; kills++; burst(e.x + 6, e.y + 6, '#b48cff', 10, '+'); beep(240, .12, 'sawtooth', .04); continue; }
     if (ov(p, e)) {
-      if (p.vy > 0 && e.k !== 's' && p.y + p.h - e.y < 11) { e.alive = 0; kills++; p.vy = K.j ? -5.8 : -4.0; burst(e.x + 6, e.y + 6, '#b48cff', 10); beep(560, .1, 'square', .05); }
+      if (p.vy > 0 && e.k !== 's' && p.y + p.h - e.y < 11) { e.alive = 0; kills++; p.vy = K.j ? -5.8 : -4.0; p.dj = 1; burst(e.x + 6, e.y + 6, '#b48cff', 10); beep(560, .1, 'square', .05); }
       else hurt();
     }
   }
   // goal
   if (p.x + p.w > flag.x + 4) {
-    if (lockE || lockG) { p.x = flag.x + 4 - p.w; p.vx = Math.min(0, p.vx); if (msgT < 100) beep(130, .15, 'square', .04); msgT = 170; }
+    const left = hts.reduce((n, h) => n + (h.got ? 0 : 1), 0);
+    if (left) { p.x = flag.x + 4 - p.w; p.vx = Math.min(0, p.vx); if (msgT < 100) beep(130, .15, 'square', .04); msgT = 170; }
     else { mode = 'clear'; beep(784, .5, 'triangle', .06); sv = Math.max(sv, Math.min(NL, lv + 1)); save(sv); }
   }
   const tgt = Math.max(0, Math.min(cols * TS - VW, p.x - VW / 2 + p.face * 28)); cam += (tgt - cam) * .12;
@@ -1193,7 +1193,7 @@ function draw() {
   // exit portal
   { const x = flag.x - cx + 20, y = flag.y, pu = Math.sin(T / 12);
     ctx.fillStyle = '#2a2240'; ctx.fillRect(x - 16, y - 46, 6, 46); ctx.fillRect(x + 10, y - 46, 6, 46); ctx.fillRect(x - 16, y - 52, 32, 8);
-    const sealed = lockE || lockG; ctx.fillStyle = sealed ? '#7a2a3a' : P[4]; ctx.globalAlpha = .55 + .25 * pu; ctx.fillRect(x - 10, y - 44, 20, 44); ctx.globalAlpha = 1;
+    const sealed = hts.some(h => !h.got); ctx.fillStyle = sealed ? '#7a2a3a' : P[4]; ctx.globalAlpha = .55 + .25 * pu; ctx.fillRect(x - 10, y - 44, 20, 44); ctx.globalAlpha = 1;
     if (sealed) { ctx.fillStyle = '#ff6b81'; ctx.fillRect(x - 10, y - 32, 20, 3); ctx.fillRect(x - 10, y - 16, 20, 3); }
     ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 40 + pu * 3, 4, 8); gem(x, y - 62 + pu * 2, 5, '#ffd86b'); }
   // player
@@ -1212,24 +1212,18 @@ function draw() {
   ctx.restore();
   // HUD
   for (let i = 0; i < 3; i++) { ctx.fillStyle = i < p.hp ? '#ff6b81' : '#ffffff30'; ctx.beginPath(); ctx.roundRect(10 + i * 16, 8, 12, 12, 3); ctx.fill(); }
-  text(`◆ ${got}/${totalH}   foes ${lockE}   lives ${Math.max(0, lives)}`, 10, 40, 11, '#fff', 'left');
+  text(`◆ ${got}/${totalH}   lives ${Math.max(0, lives)}`, 10, 40, 11, '#fff', 'left');
   text(`${lv}/${NL}  ${Math.floor(time / 3600)}:${String(Math.floor(time / 60) % 60).padStart(2, '0')}`, VW - 10, 18, 11, '#ffc8dd', 'right');
-  if (mode === 'play' && lockE + lockG > 0 && lockE + lockG <= 6) {
-    let best = null, bd = 1e9; const tg = [];
-    ens.forEach(e => e.alive && tg.push([e.x, 1])); hts.forEach(h => !h.got && tg.push([h.x, 0]));
-    tg.forEach(q => { const d = Math.abs(q[0] - p.x); if (d < bd) { bd = d; best = q; } });
-    if (best && (best[0] < cam - 8 || best[0] > cam + VW + 8)) { const lf = best[0] < cam, n = Math.round(bd / TS); text(lf ? `◀ ${n}` : `${n} ▶`, lf ? 8 : VW - 8, VH * .5, 12, best[1] ? '#ff9ec0' : '#5fe3ff', lf ? 'left' : 'right'); }
-  }
-  if (banner > 0 && mode === 'play') { ctx.globalAlpha = Math.min(1, banner / 40); text(`world ${lv}`, VW / 2, 92, 22, '#fff'); text(NAMES[lv - 1], VW / 2, 114, 13, '#ffc8dd'); text(`defeat all ${ens.length} foes · collect all ${totalH} crystals`, VW / 2, 136, 10, '#ffd86b'); ctx.globalAlpha = 1; }
-  if (msgT > 0 && mode === 'play') { ctx.globalAlpha = Math.min(1, msgT / 30); ctx.fillStyle = 'rgba(20,12,17,.85)'; ctx.fillRect(VW / 2 - 150, 60, 300, 56); text('the portal is sealed', VW / 2, 80, 14, '#ff8fa8'); text('defeat every foe and grab every crystal', VW / 2, 96, 10, '#fff'); text(`${lockE} foes · ${lockG} crystals left`, VW / 2, 110, 11, '#ffd86b'); ctx.globalAlpha = 1; }
+  if (banner > 0 && mode === 'play') { ctx.globalAlpha = Math.min(1, banner / 40); text(`world ${lv}`, VW / 2, 92, 22, '#fff'); text(NAMES[lv - 1], VW / 2, 114, 13, '#ffc8dd'); text(`collect all ${totalH} crystals`, VW / 2, 136, 10, '#ffd86b'); ctx.globalAlpha = 1; }
+  if (msgT > 0 && mode === 'play') { ctx.globalAlpha = Math.min(1, msgT / 30); ctx.fillStyle = 'rgba(20,12,17,.85)'; ctx.fillRect(VW / 2 - 140, 60, 280, 48); text('the portal is sealed', VW / 2, 80, 14, '#ff8fa8'); text(`${hts.reduce((n, h) => n + (h.got ? 0 : 1), 0)} crystals left to grab`, VW / 2, 98, 11, '#ffd86b'); ctx.globalAlpha = 1; }
   if (mode !== 'play' && mode !== 'dead') overlay();
 }
 function overlay() {
   ctx.fillStyle = 'rgba(20,12,17,.78)'; ctx.fillRect(0, 0, VW, VH); const m = VW / 2;
   gem(m, 62 + Math.sin(T / 20) * 3, 24, '#5fe3ff');
   if (mode === 'title') {
-    text('doki’s quest', m, 118, 30, '#ffc8dd'); text('cross 15 worlds to reach the sky citadel', m, 140, 12, '#fff'); text('defeat every foe + grab every crystal to open each portal', m, 151, 9, '#ffd86b');
-    text('move ← → / q d    jump ↑ space z    slash x', m, 162, 10, '#ffffffaa'); text('f fullscreen · on phone: round buttons', m, 176, 10, '#ffffffaa');
+    text('doki’s quest', m, 118, 30, '#ffc8dd'); text('cross 15 worlds to reach the sky citadel', m, 140, 12, '#fff');
+    text('move ← → / q d    jump ↑ space z    slash x', m, 162, 10, '#ffffffaa'); text('jump again in the air = double jump', m, 176, 10, '#ffffffaa');
     if (sv > 1) { text(`▶ continue · world ${sv}`, m, 204, 15, '#fff'); text('new game', m, 232, 12, '#ffc8dd'); } else text('▶ tap or press enter', m, 212, 15, '#fff');
   } else if (mode === 'pause') text('paused', m, 140, 26, '#ffc8dd'), text('tap or press enter to resume', m, 166, 11, '#fff');
   else if (mode === 'over') { text('out of lives', m, 116, 26, '#ffc8dd'); text(`you reached world ${lv}`, m, 142, 12, '#ffd86b'); text('tap to restart from world 1', m, 176, 13, '#fff'); }
@@ -1338,4 +1332,4 @@ window.dokiQuest = { open: show, close: hide, fullscreen: toggleFs };
 })();
 
 </script>
-</body> </html> 
+</body> </html>
