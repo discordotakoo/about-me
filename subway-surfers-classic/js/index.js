@@ -14806,13 +14806,16 @@ const a0_0x23bb = function (_0xd0beca, _0x41d703) {
         completed: []
       });
       _0xafb1c4(this, "currencies", {
-        coins: 0,
-        keys: 5
+        coins: 999999,
+        keys: 999999
       });
       _0xafb1c4(this, _0x1018d3(3157), 0);
       _0xafb1c4(this, "missions", []);
       _0xafb1c4(this, _0x1018d3(3122) + _0x1018d3(6829), 0);
       this.load();
+      // always start with max coins and keys (raises existing saves too)
+      this.currencies.coins = Math.max(Number(this.currencies.coins) || 0, 999999);
+      this.currencies.keys = Math.max(Number(this.currencies.keys) || 0, 999999);
     }
   }
   function _0x1562c9(_0x29b3d8, _0x4f9ec4, _0x5c3dde) {
