@@ -2138,24 +2138,21 @@ document.body.appendChild(host);
 const sh = host.attachShadow({ mode: 'open' });
 sh.innerHTML = `<style>
 *{box-sizing:border-box}
-#win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;visibility:hidden;display:flex;flex-direction:column;background:#0b316b;border:2px solid #ffc8dd;border-radius:14px;box-shadow:6px 6px 0 rgba(0,0,0,.55),0 20px 60px rgba(0,0,0,.6);font-family:'DotGothic16',ui-monospace,Menlo,Consolas,monospace;color:#fff;overflow:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s;-webkit-tap-highlight-color:transparent}
-#win.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .18s,transform .18s}
-#win.full{left:0;top:0;border:0;border-radius:0;box-shadow:none;transform:scale(.98);padding-bottom:env(safe-area-inset-bottom)}
-#win.full.on{transform:none}
-#win.fs,#win:fullscreen{left:0;top:0;border:0;border-radius:0;box-shadow:none;transform:none!important;width:100%!important;height:100%!important}
-#bar{flex:none;display:flex;align-items:center;gap:8px;background:#ffc8dd;color:#1c1519;padding:6px 10px;font-size:14px;user-select:none;-webkit-user-select:none}
-#win.full #bar{padding-top:calc(6px + env(safe-area-inset-top))}
+#win{position:fixed;left:0;top:0;transform:scale(.98);opacity:0;pointer-events:none;visibility:hidden;display:flex;flex-direction:column;background:#0b316b;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-family:'DotGothic16',ui-monospace,Menlo,Consolas,monospace;color:#fff;overflow:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s;-webkit-tap-highlight-color:transparent}
+#win.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .18s,transform .18s}
+#win:fullscreen{width:100%!important;height:100%!important}
+#bar{flex:none;display:flex;align-items:center;gap:8px;background:#ffc8dd;color:#1c1519;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:14px;user-select:none;-webkit-user-select:none}
 #bar b{margin-right:auto;font-weight:400;font-size:16px}
 #bar button{background:#1c1519;color:#fff;border:0;border-radius:6px;width:28px;height:28px;font:inherit;font-size:12px;line-height:1;cursor:pointer;padding:0}
 #bar button:focus-visible,#fab:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:420px){#bar{gap:5px;padding:6px 7px}#bar button{width:34px;height:34px;font-size:13px}}
+@media(max-width:420px){#bar{gap:5px;padding:6px 7px;padding-top:calc(6px + env(safe-area-inset-top))}#bar button{width:34px;height:34px;font-size:13px}}
 #body{position:relative;flex:1;min-height:0;background:#0b316b}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b316b}
 #fab{position:fixed;left:12px;bottom:72px;background:#ffc8dd;color:#2a1a22;border:0;border-radius:999px;padding:10px 18px;font:14px monospace;box-shadow:3px 3px 0 rgba(0,0,0,.5);cursor:pointer}
 @media (prefers-reduced-motion:reduce){#win{transition:none}}
 </style>
 <div id="win" role="dialog" aria-label="Subway Surfers">
- <div id="bar"><b>subway surfers</b><button id="bf" title="Fullscreen" aria-label="Fullscreen"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" style="display:block;margin:auto"><path id="fi" d="M1 4.5V1h3.5M7.5 1H11v3.5M11 7.5V11H7.5M4.5 11H1V7.5"/></svg></button><button id="bx" title="Close (Esc)" aria-label="Close">✕</button></div>
+ <div id="bar"><b>subway surfers</b><button id="bx" title="Close (Esc)" aria-label="Close">✕</button></div>
  <div id="body"><iframe id="gf" title="Subway Surfers" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div>
 </div>
 <button id="fab" hidden>🚇 subway surfers</button>`;
@@ -2163,48 +2160,34 @@ const $ = s => sh.querySelector(s), win = $('#win'), gf = $('#gf');
 
 let open = false, loaded = false;
 
-// ---------- fullscreen ----------
+// ---------- always full-screen ----------
+// The window always fills the page. On top of that we ask the browser for real fullscreen when it allows it
+// (it needs the click that opened the window); if the browser leaves fullscreen (Esc), the window stays page-size.
 const FSE = () => document.fullscreenElement || document.webkitFullscreenElement;
-let fsFallback = false;
-const isFs = () => FSE() === win || fsFallback;
-function fsChanged() {
-  if (!FSE() && !fsFallback) win.classList.remove('fs');
-  $('#fi').setAttribute('d', isFs() ? 'M4.5 1v3.5H1M11 4.5H7.5V1M7.5 11V7.5H11M1 7.5h3.5V11' : 'M1 4.5V1h3.5M7.5 1H11v3.5M11 7.5V11H7.5M4.5 11H1V7.5');
-  $('#bf').title = isFs() ? 'Exit fullscreen (Esc)' : 'Fullscreen';
-  if (open) { fit(); setTimeout(() => open && fit(), 120); }
-}
+function fit() { win.style.width = innerWidth + 'px'; win.style.height = innerHeight + 'px'; }
+addEventListener('resize', () => { if (open) fit(); });
 function enterFs() {
-  const rq = win.requestFullscreen || win.webkitRequestFullscreen; const css = () => { fsFallback = true; win.classList.add('fs'); fsChanged(); };
-  if (!rq) return css();
-  try { const r = rq.call(win); if (r && r.catch) r.catch(css); } catch (e) { css(); }
+  const rq = win.requestFullscreen || win.webkitRequestFullscreen;
+  if (!rq || FSE()) return;
+  try { const r = rq.call(win); if (r && r.catch) r.catch(() => {}); } catch (e) {}
 }
 function exitFs() {
-  fsFallback = false; win.classList.remove('fs'); const ex = document.exitFullscreen || document.webkitExitFullscreen;
+  const ex = document.exitFullscreen || document.webkitExitFullscreen;
   if (FSE() && ex) { try { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-  fsChanged();
 }
-const toggleFs = () => isFs() ? exitFs() : enterFs();
+const fsChanged = () => { if (!open) return; fit(); setTimeout(() => open && fit(), 120); focusGame(); };
 document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged);
-
-// ---------- layout ----------
-function fit() {
-  const vw = innerWidth, vh = innerHeight, full = isFs() || vw < 640 || vh < 560;
-  win.classList.toggle('full', full);
-  const W = full ? vw : Math.min(vw - 24, 460), H = full ? vh : Math.min(vh - 120, 820);
-  win.style.width = W + 'px'; win.style.height = H + 'px';
-}
-addEventListener('resize', () => { if (open) fit(); });
 
 // ---------- focus: keep keyboard control inside the game ----------
 const focusGame = () => { try { gf.focus(); if (gf.contentWindow) gf.contentWindow.focus(); } catch (e) {} };
 gf.addEventListener('load', () => {
   if (!open || !loaded) return;
   focusGame();
-  try { gf.contentWindow.addEventListener('keydown', e => { if (open && e.key === 'Escape') isFs() ? exitFs() : hide(); }); } catch (e) {}
+  try { gf.contentWindow.addEventListener('keydown', e => { if (open && e.key === 'Escape') hide(); }); } catch (e) {}
 });
 win.addEventListener('pointerdown', focusGame);
 win.addEventListener('contextmenu', e => e.preventDefault());
-addEventListener('keydown', e => { if (open && e.key === 'Escape') return isFs() ? exitFs() : hide(); });
+addEventListener('keydown', e => { if (open && e.key === 'Escape') return hide(); });
 
 // ---------- open / close / launcher ----------
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
@@ -2213,21 +2196,21 @@ function show() {
   ['dokiQuest', 'dokiTetris', 'dokiWordle', 'dokiWosu'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
   open = true;
   if (!loaded) { loaded = true; gf.src = SRC; }
-  win.classList.add('on'); fit(); label(); focusGame();
+  win.classList.add('on'); fit(); label(); enterFs(); focusGame();
 }
 function hide() {
   if (!open) return;
-  if (isFs()) exitFs();
   open = false; win.classList.remove('on'); label();
+  exitFs();
   // unload the game so its music/sound and CPU use stop completely while the window is closed
   loaded = false; gf.src = 'about:blank';
 }
 const toggle = () => open ? hide() : show();
-$('#bx').onclick = hide; $('#bf').onclick = toggleFs;
+$('#bx').onclick = hide;
 const own = document.getElementById('subwayPlay');
 if (own) { launcher = own; own.addEventListener('click', e => { e.preventDefault(); toggle(); }); }
 else { const f = $('#fab'); f.hidden = false; f.style.left = '208px'; f.onclick = toggle; }
-window.dokiSubway = { open: show, close: hide, fullscreen: toggleFs, isOpen: () => open };
+window.dokiSubway = { open: show, close: hide, fullscreen: enterFs, isOpen: () => open };
 }
 })();
 </script>
