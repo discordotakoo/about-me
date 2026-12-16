@@ -2152,7 +2152,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
 @media (prefers-reduced-motion:reduce){#win{transition:none}}
 </style>
 <div id="win" role="dialog" aria-label="Subway Surfers">
- <div id="bar"><b>subway surfers</b><button id="bx" title="Close (Esc)" aria-label="Close">✕</button></div>
+ <div id="bar"><b>subway surfers</b><button id="bx" title="Close" aria-label="Close">✕</button></div>
  <div id="body"><iframe id="gf" title="Subway Surfers" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div>
 </div>
 <button id="fab" hidden>🚇 subway surfers</button>`;
@@ -2166,16 +2166,19 @@ let open = false, loaded = false;
 const FSE = () => document.fullscreenElement || document.webkitFullscreenElement;
 function fit() { win.style.width = innerWidth + 'px'; win.style.height = innerHeight + 'px'; }
 addEventListener('resize', () => { if (open) fit(); });
+const lockEsc = () => { try { if (navigator.keyboard && navigator.keyboard.lock) { const r = navigator.keyboard.lock(['Escape']); if (r && r.catch) r.catch(() => {}); } } catch (e) {} };
+const unlockEsc = () => { try { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } catch (e) {} };
 function enterFs() {
   const rq = win.requestFullscreen || win.webkitRequestFullscreen;
   if (!rq || FSE()) return;
-  try { const r = rq.call(win); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  try { const r = rq.call(win); if (r && r.then) r.then(lockEsc, () => {}); else lockEsc(); } catch (e) {}
 }
 function exitFs() {
+  unlockEsc();
   const ex = document.exitFullscreen || document.webkitExitFullscreen;
   if (FSE() && ex) { try { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 }
-const fsChanged = () => { if (!open) return; fit(); setTimeout(() => open && fit(), 120); focusGame(); };
+const fsChanged = () => { if (FSE()) lockEsc(); else unlockEsc(); if (!open) return; fit(); setTimeout(() => open && fit(), 120); focusGame(); };
 document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged);
 
 // ---------- focus: keep keyboard control inside the game ----------
@@ -2183,11 +2186,10 @@ const focusGame = () => { try { gf.focus(); if (gf.contentWindow) gf.contentWind
 gf.addEventListener('load', () => {
   if (!open || !loaded) return;
   focusGame();
-  try { gf.contentWindow.addEventListener('keydown', e => { if (open && e.key === 'Escape') hide(); }); } catch (e) {}
 });
 win.addEventListener('pointerdown', focusGame);
 win.addEventListener('contextmenu', e => e.preventDefault());
-addEventListener('keydown', e => { if (open && e.key === 'Escape') return hide(); });
+// Esc is left to the game (pause) and no longer closes the window or leaves fullscreen; use the \u2715 button to close.
 
 // ---------- open / close / launcher ----------
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
