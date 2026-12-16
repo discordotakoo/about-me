@@ -815,7 +815,7 @@ if(tg){const n=new Date(),y=n.getFullYear();let a=new Date(y,3,8);if(a>n)a=new D
  const left=Math.ceil((b-n)/864e5),p=Math.min(100,Math.max(0,(n-a)/(b-a)*100));
  const d=document.createElement('div');d.className='next';d.innerHTML='next april 8th in <b>'+left+'</b> days<div class="pbar"><i style="width:'+p.toFixed(1)+'%"></i></div>';tg.querySelector('.wbody').appendChild(d)}
 /* taskbar + swipeable sidebar */
-const task=document.createElement('nav');task.className='task';task.innerHTML='<button class="start" type="button" aria-label="Open menu">☰ menu</button><button class="pbtn" id="dokiPlay" type="button" aria-label="Play Doki’s Quest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14" stroke-width="3"/><path d="M5.5 11.5l7 7" stroke-width="2.2"/><path d="M9 15l-4.5 4.5" stroke-width="2.2"/><circle cx="3.9" cy="20.1" r="1.2" fill="currentColor" stroke="none"/></svg><span>doki’s quest</span></button><button class="pbtn" id="tetrisPlay" type="button" aria-label="Play Tetris"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="15.6" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="10.2" width="6.4" height="6.4" rx="1.2"/></svg><span>tetris</span></button><button class="pbtn" id="wordlePlay" type="button" aria-label="Play Wordle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="3" width="6.4" height="6.4" rx="1.2" opacity=".55"/><rect x="15.6" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="2" y="10.2" width="6.4" height="6.4" rx="1.2" opacity=".55"/><rect x="8.8" y="10.2" width="6.4" height="6.4" rx="1.2"/><rect x="2" y="17.4" width="6.4" height="3.6" rx="1.2"/></svg><span>wordle</span></button><button class="pbtn" id="subwayPlay" type="button" aria-label="Play Subway Surfers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><path d="M8 21l2-5M16 21l-2-5"/></svg><span>subway surfers</span></button><button class="pbtn" id="wosuPlay" type="button" aria-label="Play wosu!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span>wosu!</span></button><span class="tsp"></span><div class="tray"></div>';document.body.appendChild(task);
+const task=document.createElement('nav');task.className='task';task.innerHTML='<button class="start" type="button" aria-label="Open menu">☰ menu</button><button class="pbtn" id="dokiPlay" type="button" aria-label="Play Doki’s Quest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14" stroke-width="3"/><path d="M5.5 11.5l7 7" stroke-width="2.2"/><path d="M9 15l-4.5 4.5" stroke-width="2.2"/><circle cx="3.9" cy="20.1" r="1.2" fill="currentColor" stroke="none"/></svg><span>doki’s quest</span></button><button class="pbtn" id="tetrisPlay" type="button" aria-label="Play Tetris"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="15.6" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="10.2" width="6.4" height="6.4" rx="1.2"/></svg><span>tetris</span></button><button class="pbtn" id="wordlePlay" type="button" aria-label="Play Wordle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="8.8" y="3" width="6.4" height="6.4" rx="1.2" opacity=".55"/><rect x="15.6" y="3" width="6.4" height="6.4" rx="1.2"/><rect x="2" y="10.2" width="6.4" height="6.4" rx="1.2" opacity=".55"/><rect x="8.8" y="10.2" width="6.4" height="6.4" rx="1.2"/><rect x="2" y="17.4" width="6.4" height="3.6" rx="1.2"/></svg><span>wordle</span></button><button class="pbtn" id="subwayPlay" type="button" aria-label="Play Subway Surfers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><path d="M8 21l2-5M16 21l-2-5"/></svg><span>subway surfers</span></button><span class="tsp"></span><div class="tray"></div>';document.body.appendChild(task);
 const veil=document.createElement('div');veil.className='veil';
 const side=document.createElement('aside');side.className='side';side.setAttribute('aria-label','Navigation');
 side.innerHTML='<div class="side-h"><b>Menu</b><button class="side-x" type="button" aria-label="Close menu">×</button></div><div class="side-l"></div><div class="side-sep"></div><div class="side-a"><button data-a="wish">✦ make a wish</button><button data-a="all">❐ restore all windows</button><button data-a="reset">↺ reset layout</button><button data-a="top">↑ back to top</button></div>';
@@ -1323,7 +1323,7 @@ function autoLandscape() { // phones: real fullscreen, then lock to landscape (b
 document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged);
 const LAUNCH_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14" stroke-width="3"/><path d="M5.5 11.5l7 7" stroke-width="2.2"/><path d="M9 15l-4.5 4.5" stroke-width="2.2"/><circle cx="3.9" cy="20.1" r="1.2" fill="currentColor" stroke="none"/></svg><span>doki’s quest</span>';
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
-function show() { if (open) return; if (window.dokiTetris && window.dokiTetris.isOpen && window.dokiTetris.isOpen()) window.dokiTetris.close(); if (window.dokiWordle && window.dokiWordle.isOpen && window.dokiWordle.isOpen()) window.dokiWordle.close(); if (window.dokiSubway && window.dokiSubway.isOpen && window.dokiSubway.isOpen()) window.dokiSubway.close(); if (window.dokiWosu && window.dokiWosu.isOpen && window.dokiWosu.isOpen()) window.dokiWosu.close(); open = true; startBgm(); fit(); autoLandscape(); win.classList.add('on'); label(); if (mode === 'play') mode = 'pause'; lastT = performance.now(); raf = requestAnimationFrame(loop); }
+function show() { if (open) return; if (window.dokiTetris && window.dokiTetris.isOpen && window.dokiTetris.isOpen()) window.dokiTetris.close(); if (window.dokiWordle && window.dokiWordle.isOpen && window.dokiWordle.isOpen()) window.dokiWordle.close(); if (window.dokiSubway && window.dokiSubway.isOpen && window.dokiSubway.isOpen()) window.dokiSubway.close(); open = true; startBgm(); fit(); autoLandscape(); win.classList.add('on'); label(); if (mode === 'play') mode = 'pause'; lastT = performance.now(); raf = requestAnimationFrame(loop); }
 function hide() { open = false; autoFs = false; exitFs(); unlockOrientation(); bgm.pause(); label(); win.classList.remove('on'); cancelAnimationFrame(raf); if (mode === 'play') mode = 'pause'; K.l = K.r = K.j = K.a = 0; }
 const toggle = () => open ? hide() : show();
 addEventListener('resize', () => { if (open) fit(); });
@@ -1798,7 +1798,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && ope
 // ---------- open / close / launcher ----------
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
 function show() {
-  if (open) return; if (window.dokiQuest && window.dokiQuest.isOpen && window.dokiQuest.isOpen()) window.dokiQuest.close(); if (window.dokiWordle && window.dokiWordle.isOpen && window.dokiWordle.isOpen()) window.dokiWordle.close(); if (window.dokiSubway && window.dokiSubway.isOpen && window.dokiSubway.isOpen()) window.dokiSubway.close(); if (window.dokiWosu && window.dokiWosu.isOpen && window.dokiWosu.isOpen()) window.dokiWosu.close();
+  if (open) return; if (window.dokiQuest && window.dokiQuest.isOpen && window.dokiQuest.isOpen()) window.dokiQuest.close(); if (window.dokiWordle && window.dokiWordle.isOpen && window.dokiWordle.isOpen()) window.dokiWordle.close(); if (window.dokiSubway && window.dokiSubway.isOpen && window.dokiSubway.isOpen()) window.dokiSubway.close();
   open = true; if (!board) { reset(); } win.classList.add('on'); fit(); setOv(); label(); lastT = performance.now(); raf = requestAnimationFrame(loop);
   if (mode === 'title' || mode === 'play') { if (ensureAudio()) { ac.resume(); musicStart(); } } else if (ac) ac.resume();
 }
@@ -2105,7 +2105,7 @@ win.addEventListener('contextmenu', e => e.preventDefault());
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
 function show() {
   if (open) return;
-  ['dokiQuest', 'dokiTetris', 'dokiSubway', 'dokiWosu'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
+  ['dokiQuest', 'dokiTetris', 'dokiSubway'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
   open = true; if (!ans) newGame(); win.classList.add('on'); fit(); label(); musicStart();
 }
 function hide() { if (!open) return; if (isFs()) exitFs(); open = false; win.classList.remove('on'); label(); musicStop(); if (ac) ac.suspend(); }
@@ -2195,7 +2195,7 @@ win.addEventListener('contextmenu', e => e.preventDefault());
 let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
 function show() {
   if (open) return;
-  ['dokiQuest', 'dokiTetris', 'dokiWordle', 'dokiWosu'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
+  ['dokiQuest', 'dokiTetris', 'dokiWordle'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
   open = true;
   if (!loaded) { loaded = true; gf.src = SRC; }
   win.classList.add('on'); fit(); label(); enterFs(); focusGame();
@@ -2213,101 +2213,6 @@ const own = document.getElementById('subwayPlay');
 if (own) { launcher = own; own.addEventListener('click', e => { e.preventDefault(); toggle(); }); }
 else { const f = $('#fab'); f.hidden = false; f.style.left = '208px'; f.onclick = toggle; }
 window.dokiSubway = { open: show, close: hide, fullscreen: enterFs, isOpen: () => open };
-}
-})();
-</script>
-
-<script>
-/* wosu! – same floating-window embed as the other games, except it always opens full-screen and only has a close button.
-   The game itself lives in ./wosu/ and is loaded inside the window (iframe) the first time it is opened. Everything is in a Shadow DOM. */
-(() => {
-if (window.__dokiWosu) return; window.__dokiWosu = 1;
-const boot = () => { try { main(); } catch (err) { console.warn('wosu! failed to start', err); } };
-document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
-
-function main() {
-const SRC = 'wosu/index.html?v=2';
-const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>';
-const LAUNCH_HTML = ICON + '<span>wosu!</span>';
-
-// ---------- DOM (shadow) ----------
-const host = document.createElement('div');
-host.style.cssText = 'all:initial;position:fixed;left:0;top:0;width:0;height:0;z-index:2147483002';
-document.body.appendChild(host);
-const sh = host.attachShadow({ mode: 'open' });
-sh.innerHTML = `<style>
-*{box-sizing:border-box}
-#win{position:fixed;left:0;top:0;transform:scale(.98);opacity:0;pointer-events:none;visibility:hidden;display:flex;flex-direction:column;background:#000;font-family:'DotGothic16',ui-monospace,Menlo,Consolas,monospace;color:#fff;overflow:hidden;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:opacity .18s,transform .18s,visibility 0s .18s;-webkit-tap-highlight-color:transparent}
-#win.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .18s,transform .18s}
-#win:fullscreen{width:100%!important;height:100%!important}
-#bar{flex:none;display:flex;align-items:center;gap:8px;background:#ffc8dd;color:#1c1519;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));font-size:14px;user-select:none;-webkit-user-select:none}
-#bar b{margin-right:auto;font-weight:400;font-size:16px}
-#bar button{background:#1c1519;color:#fff;border:0;border-radius:6px;width:28px;height:28px;font:inherit;font-size:12px;line-height:1;cursor:pointer;padding:0}
-#bar button:focus-visible,#fab:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:420px){#bar{gap:5px;padding:6px 7px;padding-top:calc(6px + env(safe-area-inset-top))}#bar button{width:34px;height:34px;font-size:13px}}
-#body{position:relative;flex:1;min-height:0;background:#000}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-#fab{position:fixed;left:12px;bottom:72px;background:#ffc8dd;color:#2a1a22;border:0;border-radius:999px;padding:10px 18px;font:14px monospace;box-shadow:3px 3px 0 rgba(0,0,0,.5);cursor:pointer}
-@media (prefers-reduced-motion:reduce){#win{transition:none}}
-</style>
-<div id="win" role="dialog" aria-label="wosu!">
- <div id="bar"><b>wosu!</b><button id="bx" title="Close" aria-label="Close">✕</button></div>
- <div id="body"><iframe id="gf" title="wosu!" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div>
-</div>
-<button id="fab" hidden>◎ wosu!</button>`;
-const $ = s => sh.querySelector(s), win = $('#win'), gf = $('#gf');
-
-let open = false, loaded = false;
-const touch = matchMedia('(pointer:coarse)').matches;
-
-// ---------- always full-screen ----------
-// The window always fills the page. On top of that we ask the browser for real fullscreen when it allows it
-// (it needs the click that opened the window); if the browser leaves fullscreen (Esc), the window stays page-size.
-const FSE = () => document.fullscreenElement || document.webkitFullscreenElement;
-function fit() { win.style.width = innerWidth + 'px'; win.style.height = innerHeight + 'px'; }
-addEventListener('resize', () => { if (open) fit(); });
-function lockLandscape() { try { const o = screen.orientation; if (o && o.lock) { const r = o.lock('landscape'); if (r && r.catch) r.catch(() => {}); } } catch (e) {} }
-function unlockOrientation() { try { const o = screen.orientation; if (o && o.unlock) o.unlock(); } catch (e) {} }
-function enterFs() {
-  const rq = win.requestFullscreen || win.webkitRequestFullscreen;
-  if (!rq || FSE()) { if (touch) lockLandscape(); return; }
-  try { const r = rq.call(win); if (r && r.then) r.then(() => { if (touch) lockLandscape(); }, () => {}); else if (touch) lockLandscape(); } catch (e) {}
-}
-function exitFs() {
-  const ex = document.exitFullscreen || document.webkitExitFullscreen;
-  if (FSE() && ex) { try { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-}
-const fsChanged = () => { if (!open) return; fit(); setTimeout(() => open && fit(), 120); focusGame(); };
-document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged);
-
-// ---------- focus: keep keyboard control inside the game (Esc is the game's pause key, so it does not close the window) ----------
-const focusGame = () => { try { gf.focus(); if (gf.contentWindow) gf.contentWindow.focus(); } catch (e) {} };
-gf.addEventListener('load', () => { if (open && loaded) focusGame(); });
-win.addEventListener('pointerdown', focusGame);
-win.addEventListener('contextmenu', e => e.preventDefault());
-
-// ---------- open / close / launcher ----------
-let launcher = null; const label = () => { if (launcher) launcher.innerHTML = open ? '✕ close' : LAUNCH_HTML; };
-function show() {
-  if (open) return;
-  ['dokiQuest', 'dokiTetris', 'dokiWordle', 'dokiSubway'].forEach(n => { const g = window[n]; if (g && g.isOpen && g.isOpen()) g.close(); });
-  open = true;
-  if (!loaded) { loaded = true; gf.src = SRC; }
-  win.classList.add('on'); fit(); label(); enterFs(); focusGame();
-}
-function hide() {
-  if (!open) return;
-  open = false; win.classList.remove('on'); label();
-  exitFs(); unlockOrientation();
-  // unload the game so its music/sound and CPU use stop completely while the window is closed
-  loaded = false; gf.src = 'about:blank';
-}
-const toggle = () => open ? hide() : show();
-$('#bx').onclick = hide;
-const own = document.getElementById('wosuPlay');
-if (own) { launcher = own; own.addEventListener('click', e => { e.preventDefault(); toggle(); }); }
-else { const f = $('#fab'); f.hidden = false; f.onclick = toggle; }
-window.dokiWosu = { open: show, close: hide, isOpen: () => open };
 }
 })();
 </script>
